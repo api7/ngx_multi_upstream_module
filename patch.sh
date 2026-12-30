@@ -45,6 +45,10 @@ elif [[ "$1" == *openresty-1.31.1.* ]]; then
 elif [[ "$1" == *openresty-1.31.8.* ]]; then
     patch="$script_dir/nginx-1.31.8.patch"
     dir="$1/bundle/nginx-1.31.8"
+elif [[ "$1" == *openresty-1.31.9.* ]]; then
+    # nginx 1.31.9 takes the 1.31.8 patch unchanged
+    patch="$script_dir/nginx-1.31.8.patch"
+    dir="$1/bundle/nginx-1.31.9"
 else
     err "can't detect OpenResty version"
     exit 1

@@ -12,26 +12,31 @@ jobs:
       fail-fast: false
       matrix:
         runtime:
-          - name: apisix-runtime-or-1.31.8.1
+          - name: apisix-runtime-or-1.31.9.1
             script_url: "https://raw.githubusercontent.com/api7/apisix-build-tools/master/build-apisix-runtime.sh"
             script_name: "build-apisix-runtime.sh"
-            # build-tools master still pins an apisix-nginx-module release without OpenResty 1.31.8.1 support
-            build_env: "OPENRESTY_VERSION=1.31.8.1 apisix_nginx_module_ver=support-openresty-1.31.8.1"
+            # build-tools master still pins an apisix-nginx-module release without OpenResty 1.31.9.1 support
+            build_env: "OPENRESTY_VERSION=1.31.9.1 apisix_nginx_module_ver=support-openresty-1.31.9.1"
 
     runs-on: "ubuntu-24.04"
     name: build (${{ matrix.runtime.name }})
 
     env:
       OPENRESTY_PREFIX: "/usr/local/openresty"
+      # the build script runs cpanm as a normal user
+      PERL_CPANM_OPT: "--sudo"
 
     steps:
+      - name: Set the default git branch
+        run: git config --global init.defaultBranch main
+
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Get dependencies
         run: |
-          sudo apt update
-          sudo apt install -y git wget build-essential cpanminus libncurses5-dev libreadline-dev libssl-dev perl libpcre3 libpcre3-dev zlib1g-dev
+          sudo apt-get update
+          sudo apt-get install -y git wget build-essential cpanminus libncurses5-dev libreadline-dev libssl-dev perl libpcre3 libpcre3-dev zlib1g-dev
 
       - name: Before install
         run: |
